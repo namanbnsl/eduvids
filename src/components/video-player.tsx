@@ -18,6 +18,7 @@ import { VideoProgressCard } from "@/components/ui/video-progress-card";
 import { SubscribePrompt } from "@/components/subscribe-prompt";
 import { ShareActions } from "@/components/share-actions";
 import { StoryboardCard } from "@/components/storyboard-card";
+import { YoutubeUploadFailure } from "@/components/youtube-upload-failure";
 
 // Icons
 import { Monitor, Smartphone, Youtube } from "lucide-react";
@@ -677,6 +678,9 @@ export function VideoPlayer({
         <p className="mt-2 text-sm text-muted-foreground">
           YouTube upload needs review. {youtubeError}
         </p>
+      )}
+      {youtubeStatus === "failed" && (
+        <YoutubeUploadFailure error={youtubeError} />
       )}
       <ShareActions url={youtubeUrl ?? videoUrl} topic={description} />
     </div>
