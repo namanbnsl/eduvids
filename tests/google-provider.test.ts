@@ -122,9 +122,9 @@ test("exhausted keys produce a useful workflow failure message", () => {
   );
 });
 
-test("the code chain falls from Hydrogen through 3.8 Flash to Flash-Lite as pools run out", async () => {
+test("the code chain falls from Helium through 3.8 Flash to Flash-Lite as pools run out", async () => {
   const { MODEL_CHAINS } = await import("../src/lib/google-provider");
-  const exhausted = new Set(["gemini-4-hydrogen", primary]);
+  const exhausted = new Set(["gemini-helium", primary]);
   const models: string[] = [];
   mock.method(
     client,
@@ -139,16 +139,16 @@ test("the code chain falls from Hydrogen through 3.8 Flash to Flash-Lite as pool
   const selected = await createGoogleModel(MODEL_CHAINS.code);
   assert.equal(selected.modelId, fallback);
   assert.deepEqual(selected.fallbacks, []);
-  assert.deepEqual(models, ["gemini-4-hydrogen", primary, fallback]);
+  assert.deepEqual(models, ["gemini-helium", primary, fallback]);
 });
 
-test("a healthy Hydrogen pool keeps the rest of the chain as stream fallbacks", async () => {
+test("a healthy Helium pool keeps the rest of the chain as stream fallbacks", async () => {
   const { MODEL_CHAINS } = await import("../src/lib/google-provider");
   mock.method(client, "mutation", async () => ({ keyIndex: 0 }));
   const code = await createGoogleModel(MODEL_CHAINS.code);
-  assert.equal(code.modelId, "gemini-4-hydrogen");
+  assert.equal(code.modelId, "gemini-helium");
   assert.deepEqual(code.fallbacks, [primary, fallback]);
   const writing = await createGoogleModel(MODEL_CHAINS.writing);
   assert.equal(writing.modelId, primary);
-  assert.deepEqual(writing.fallbacks, ["gemini-4-hydrogen", fallback]);
+  assert.deepEqual(writing.fallbacks, ["gemini-helium", fallback]);
 });

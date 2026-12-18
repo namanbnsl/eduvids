@@ -20,8 +20,8 @@ type ModelPolicy = {
 
 const MODEL_POLICIES: Record<string, ModelPolicy> = {
   // Strongest model, writes and repairs Manim code – free tier: 20 RPD
-  // (confirmed against the API on 13 Nov 2026)
-  "gemini-4-hydrogen": {
+  // (assumed to match Gemini 4 Hydrogen; Google publishes no free-tier RPD for it)
+  "gemini-helium": {
     maxRequestsPer24hPerKey: 20,
     rateLimitCooldownMs: 90_000,
     quotaResetDelayMs: 3_600_000,
@@ -65,8 +65,8 @@ const DEFAULT_MODEL_POLICY: ModelPolicy = {
 function resolveModelPolicy(model: string): ModelPolicy {
   if (MODEL_POLICIES[model]) return MODEL_POLICIES[model];
 
-  if (model.includes("hydrogen")) {
-    return MODEL_POLICIES["gemini-4-hydrogen"];
+  if (model.includes("helium")) {
+    return MODEL_POLICIES["gemini-helium"];
   }
   if (model.includes("3.8-flash")) {
     return MODEL_POLICIES["gemini-3.8-flash"];
