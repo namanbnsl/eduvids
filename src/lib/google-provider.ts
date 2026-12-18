@@ -63,25 +63,25 @@ export const createGoogleProvider = async (
   return provider;
 };
 
-export const GEMINI_HYDROGEN = "gemini-4-hydrogen";
+export const GEMINI_HELIUM = "gemini-helium";
 export const GEMINI_FLASH = "gemini-3.8-flash";
 export const GEMINI_FLASH_LITE = "gemini-3.5-flash-lite";
 
 /**
  * Ordered models for each kind of work. Every model has its own free daily
  * quota per Cloud project, so a chain both falls back on overload and spreads
- * the scarce requests: Hydrogen (strongest, ~20/day) writes and repairs Manim
+ * the scarce requests: Helium (strongest, ~20/day) writes and repairs Manim
  * code, where a mistake costs a whole render; 3.8 Flash (~20/day) writes the
  * narration, plan and titles; Flash-Lite (~500/day) is the last resort.
  */
 export const MODEL_CHAINS = {
-  code: [GEMINI_HYDROGEN, GEMINI_FLASH, GEMINI_FLASH_LITE],
-  writing: [GEMINI_FLASH, GEMINI_HYDROGEN, GEMINI_FLASH_LITE],
+  code: [GEMINI_HELIUM, GEMINI_FLASH, GEMINI_FLASH_LITE],
+  writing: [GEMINI_FLASH, GEMINI_HELIUM, GEMINI_FLASH_LITE],
 } as const;
 
 /** Chains used when a caller names a single model. */
 const DEFAULT_CHAINS: Record<string, readonly string[]> = {
-  [GEMINI_HYDROGEN]: MODEL_CHAINS.code,
+  [GEMINI_HELIUM]: MODEL_CHAINS.code,
   [GEMINI_FLASH]: [GEMINI_FLASH, GEMINI_FLASH_LITE],
 };
 

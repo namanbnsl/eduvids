@@ -14,7 +14,7 @@ import {
 import { streamText, LanguageModel } from "ai";
 import {
   createGoogleModel,
-  GEMINI_HYDROGEN,
+  GEMINI_HELIUM,
   MODEL_CHAINS,
   type GoogleModelConfig,
   reportSuccess,
@@ -1410,13 +1410,13 @@ export function sanitizeManimScript(script: string): string {
 const MANIM_SCRIPT_MAX_RETRIES = 1;
 
 /**
- * Thinking tokens count against maxOutputTokens, and Hydrogen thinks at
- * "high" by default: at the old 32K cap it ran out mid-script on a 10-scene
- * plan, wasting the whole request. "medium" still outscores 3.8 Flash and
- * leaves room for long scripts inside the 180s call deadline.
+ * Thinking tokens count against maxOutputTokens, and Helium thinks at
+ * "high" by default. Its predecessor, Hydrogen, ran out mid-script at "high"
+ * on a 10-scene plan, wasting the whole request; "medium" leaves room for long
+ * scripts inside the 180s call deadline.
  */
 function manimModelSettings(modelId: string): Partial<StreamTextConfig> {
-  if (modelId !== GEMINI_HYDROGEN) return {};
+  if (modelId !== GEMINI_HELIUM) return {};
   return {
     providerOptions: {
       google: { thinkingConfig: { thinkingLevel: "medium" } },
